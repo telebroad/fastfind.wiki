@@ -22,7 +22,7 @@ Measured against GNU `find` on the same tree, returning the same 165 results:
 - **[[Cookbook]]** — the commands worth remembering
 - **[[How it works]]** — why it is faster, and the one change that mattered most
 - **[[Filesystems]]** — NTFS, exFAT, ext4, and why the MFT trick is NTFS-only
-- **[[Claude Code]]** — using `ff` as the default search in Claude Code
+- **[[AI agents]]** — making `ff` the default search for Claude Code, Codex and Gemini
 
 ## The short version
 

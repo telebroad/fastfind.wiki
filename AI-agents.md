@@ -1,11 +1,20 @@
-# Using ff as the default search in Claude Code
+# Making ff the default search for AI agents
 
-Two layers, and both are worth having. The first makes Claude reach for `ff` by
-default; the second stops the one command that can take a machine down.
+Two layers, and both are worth having. The first makes the agent reach for `ff`
+by default; the second stops the one command that can take a machine down.
 
-## 1. Tell Claude to prefer it
+## 1. Tell the agent to prefer it
 
-In `~/.claude/CLAUDE.md`:
+Each tool reads its own file, so the same block goes in each one you use:
+
+| Tool | File |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Codex | `~/.codex/AGENTS.md` |
+| Gemini | `~/.gemini/GEMINI.md` |
+| Cursor | `~/.cursor/rules` |
+
+They do not follow includes, so the content is duplicated rather than shared.
 
 ````markdown
 ## Searching files — use `ff`, never search from the root
@@ -30,10 +39,29 @@ A plain `grep` in a pipeline (`docker ps | grep nsq`) is filtering a stream, not
 searching the filesystem. That stays exactly as it is.
 ````
 
+Add the config-reading section too, which is the half people forget:
+
+````markdown
+## Reading config files — do not print secrets
+
+Do not `cat` or `grep` a config file to find out what is in it. The values land
+in the terminal, in the scrollback, and in this session's stored transcript,
+where they will outlive the reason they were shown.
+
+```bash
+ff -json config.json              # every key path; values described, never printed
+ff -get database.host cfg.json    # ONE value, deliberately, by dotted path
+ff -g PASSWORD -mask -name '.env' # find the key, not the secret
+```
+
+Never paste a credential into a reply, a commit message, or a file.
+````
+
 ## 2. Enforce the dangerous case with a hook
 
-Guidance is not enough on its own: a model that forgets once can leave a process
-spinning for days. A `PreToolUse` hook refuses a search rooted at the top of a
+This part is Claude Code specific — it is the tool with a hook system. Guidance
+is not enough on its own: a model that forgets once can leave a process spinning
+for days. A `PreToolUse` hook refuses a search rooted at the top of a
 filesystem, and only that.
 
 **What it must not do** matters more than what it does. These are all legitimate
@@ -134,6 +162,22 @@ the hook is invoked. The `Bash|PowerShell` matcher covers both shells, since
 `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` changes which tool is used.
 
 Restart Claude Code, or open `/hooks` once, for the settings to be re-read.
+
+## 3. Let it run without a prompt
+
+Claude Code asks before running an unrecognised command. `ff` only ever reads, so
+it is safe to allow outright — in `~/.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(ff:*)", "PowerShell(ff:*)"]
+  }
+}
+```
+
+Both spellings, because `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` changes which tool
+carries the command.
 
 ## Testing the hook
 
