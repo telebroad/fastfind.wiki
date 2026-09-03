@@ -10,7 +10,7 @@ its life blocked inside a directory read, using no core at all. Sizing a worker
 pool to the core count — the reflex for compute work — leaves the disk idle
 waiting on the few workers that happen to be runnable.
 
-`ff` runs **8 workers per allowed core**, because goroutines are cheap enough
+`fastfind` runs **8 workers per allowed core**, because goroutines are cheap enough
 that a couple of hundred blocked ones cost a few hundred kilobytes of stack and
 nothing else.
 

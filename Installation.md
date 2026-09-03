@@ -1,16 +1,16 @@
 # Installation
 
 ```bash
-go install github.com/telebroad/fastfind/cmd/ff@latest
+go install github.com/telebroad/fastfind/cmd/fastfind@latest
 ```
 
-That puts `ff` in `$(go env GOPATH)/bin`. On Windows that is
+That puts `fastfind` in `$(go env GOPATH)/bin`. On Windows that is
 `%USERPROFILE%\go\bin`, which the Go installer already adds to `PATH`.
 
 Check it:
 
 ```bash
-ff -h
+fastfind -h
 ```
 
 ## From source
@@ -18,13 +18,13 @@ ff -h
 ```bash
 git clone https://github.com/telebroad/fastfind
 cd fastfind
-go build -o ff ./cmd/ff       # ff.exe on Windows
+go build -o fastfind ./cmd/fastfind   # fastfind.exe on Windows
 ```
 
 ## Upgrading
 
 ```bash
-go install github.com/telebroad/fastfind/cmd/ff@latest
+go install github.com/telebroad/fastfind/cmd/fastfind@latest
 ```
 
 `@latest` re-resolves every time, so this both installs and upgrades.
@@ -43,7 +43,7 @@ symlink check elsewhere; the MFT reader is Windows-and-NTFS only, by nature.
 ## Building for another platform
 
 ```bash
-GOOS=linux  GOARCH=amd64 go build -o ff        ./cmd/ff
-GOOS=darwin GOARCH=arm64 go build -o ff-mac    ./cmd/ff
-GOOS=windows GOARCH=amd64 go build -o ff.exe   ./cmd/ff
+GOOS=linux  GOARCH=amd64 go build -o fastfind      ./cmd/fastfind
+GOOS=darwin GOARCH=arm64 go build -o fastfind-mac  ./cmd/fastfind
+GOOS=windows GOARCH=amd64 go build -o fastfind.exe  ./cmd/fastfind
 ```

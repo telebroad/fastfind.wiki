@@ -1,6 +1,6 @@
 # Filesystems
 
-**The short answer: `ff` works on every filesystem. The MFT shortcut works on
+**The short answer: `fastfind` works on every filesystem. The MFT shortcut works on
 exactly one.**
 
 ## The walker works everywhere
@@ -9,7 +9,7 @@ The default search goes through the operating system, so it works on anything
 the OS can mount: NTFS, exFAT, FAT32, ReFS, ext4, APFS, Btrfs, network shares,
 Docker volumes, WSL. Verified against ext4 through WSL — 5 matches in 40ms.
 
-Nothing below limits what `ff` can search. It is about whether there is a
+Nothing below limits what `fastfind` can search. It is about whether there is a
 shortcut available that skips walking altogether.
 
 ## The MFT shortcut, and why it is NTFS-only
@@ -42,7 +42,7 @@ fifteen characters each. The File Allocation Table tracks cluster chains, not
 files. The allocation bitmap tracks free space, not files.
 
 So enumerating an exFAT volume means walking the directory tree, which is
-exactly what `ff` already does. The shortcut is not unimplemented here — it does
+exactly what `fastfind` already does. The shortcut is not unimplemented here — it does
 not exist.
 
 ## ext4: the interesting near-miss

@@ -1,6 +1,6 @@
-# Making ff the default search for AI agents
+# Making fastfind the default search for AI agents
 
-Two layers, and both are worth having. The first makes the agent reach for `ff`
+Two layers, and both are worth having. The first makes the agent reach for `fastfind`
 by default; the second stops the one command that can take a machine down.
 
 ## 1. Tell the agent to prefer it
@@ -17,17 +17,17 @@ Each tool reads its own file, so the same block goes in each one you use:
 They do not follow includes, so the content is duplicated rather than shared.
 
 ````markdown
-## Searching files — use `ff`, never search from the root
+## Searching files — use `fastfind`, never search from the root
 
-`ff` is installed and on PATH. Use it instead of `find` and instead of a
+`fastfind` is installed and on PATH. Use it instead of `find` and instead of a
 recursive `grep`. It is roughly ten times faster, it does not follow reparse
 points, and it skips `node_modules` and friends by default.
 
 ```bash
-ff cache.go                     # by name, under the current directory
-ff -home '*.pem'                # the whole user profile
-ff -in <dir> <name>             # somewhere specific
-ff -g 'func main' -name '*.go'  # by CONTENT; -i -w -v -F -l -c -n -A -B -C
+fastfind cache.go                     # by name, under the current directory
+fastfind -home '*.pem'                # the whole user profile
+fastfind -in <dir> <name>             # somewhere specific
+fastfind -g 'func main' -name '*.go'  # by CONTENT; -i -w -v -F -l -c -n -A -B -C
                                 # all mean what they mean in grep(1)
 ```
 
@@ -49,9 +49,9 @@ in the terminal, in the scrollback, and in this session's stored transcript,
 where they will outlive the reason they were shown.
 
 ```bash
-ff -json config.json              # every key path; values described, never printed
-ff -get database.host cfg.json    # ONE value, deliberately, by dotted path
-ff -g PASSWORD -mask -name '.env' # find the key, not the secret
+fastfind -json config.json              # every key path; values described, never printed
+fastfind -get database.host cfg.json    # ONE value, deliberately, by dotted path
+fastfind -g PASSWORD -mask -name '.env' # find the key, not the secret
 ```
 
 Never paste a credential into a reply, a commit message, or a file.
@@ -113,7 +113,7 @@ try {
             foreach ($word in $words[1..($words.Count - 1)]) {
                 if ($word.StartsWith('-')) { break }
                 if ($word.Trim('"', "'") -match "^$rootPattern$") {
-                    Deny "A find rooted at $word does not terminate. Use: ff <name>, ff -home <name>, or ff -in <dir> <name>."
+                    Deny "A find rooted at $word does not terminate. Use: fastfind <name>, fastfind -home <name>, or fastfind -in <dir> <name>."
                 }
             }
         }
@@ -123,7 +123,7 @@ try {
             foreach ($word in $words[1..($words.Count - 1)]) {
                 if ($word.StartsWith('-')) { continue }
                 if ($word.Trim('"', "'") -match "^$rootPattern$") {
-                    Deny "A recursive grep rooted at $word walks the entire drive. Use: ff -g <regex>, with -i -w -v -F -l -c -n -A -B -C as in grep(1)."
+                    Deny "A recursive grep rooted at $word walks the entire drive. Use: fastfind -g <regex>, with -i -w -v -F -l -c -n -A -B -C as in grep(1)."
                 }
             }
         }
@@ -165,13 +165,13 @@ Restart Claude Code, or open `/hooks` once, for the settings to be re-read.
 
 ## 3. Let it run without a prompt
 
-Claude Code asks before running an unrecognised command. `ff` only ever reads, so
+Claude Code asks before running an unrecognised command. `fastfind` only ever reads, so
 it is safe to allow outright — in `~/.claude/settings.json`:
 
 ```json
 {
   "permissions": {
-    "allow": ["Bash(ff:*)", "PowerShell(ff:*)"]
+    "allow": ["Bash(fastfind:*)", "PowerShell(fastfind:*)"]
   }
 }
 ```

@@ -1,16 +1,16 @@
 # fastfind
 
-Find files by name, or search inside them, without waiting. Installs as `ff`.
+Find files by name, or search inside them, without waiting. Installs as `fastfind`.
 
 ```
-ff cache.go                       find by name, under the current directory
-ff -g 'func main' -name '*.go'    search file contents, like grep -r
-ff -home '*.pem'                  the whole user profile
+fastfind cache.go                       find by name, under the current directory
+fastfind -g 'func main' -name '*.go'    search file contents, like grep -r
+fastfind -home '*.pem'                  the whole user profile
 ```
 
 Measured against GNU `find` on the same tree, returning the same 165 results:
 
-| | `find` | `ff` |
+| | `find` | `fastfind` |
 |---|---|---|
 | A Go module cache | 11.8s | **1.1s** |
 | A 1.9M-entry user profile | — | **4.2s** (~450k entries/sec) |
@@ -22,7 +22,7 @@ Measured against GNU `find` on the same tree, returning the same 165 results:
 - **[[Cookbook]]** — the commands worth remembering
 - **[[How it works]]** — why it is faster, and the one change that mattered most
 - **[[Filesystems]]** — NTFS, exFAT, ext4, and why the MFT trick is NTFS-only
-- **[[AI agents]]** — making `ff` the default search for Claude Code, Codex and Gemini
+- **[[AI agents]]** — making `fastfind` the default search for Claude Code, Codex and Gemini
 
 ## The short version
 
